@@ -5,9 +5,7 @@
 
 ---
 
-Bread. Somewhere in the depths of my being lurks a ridiculous amount of envy for people who casually buy a loaf of fresh bread on a weekend morning.
-
-Why such strong feelings about such a mundane activity?
+Bread. Somewhere in the depths of my being lurks a ridiculous amount of envy for people who casually buy a loaf of fresh bread on a weekend morning. Why such strong feelings about such a mundane activity?
 
 It's rewind time.
 
