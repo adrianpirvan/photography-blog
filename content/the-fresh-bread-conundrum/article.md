@@ -27,7 +27,7 @@ Hence my envy. What do they know that I don't? So, on a few early mornings, I we
 photos/photo-1.jpg
 [[/gallery]]
 
-Exhibit A: Hat pulled down, scarf up to the nose, a crate on the front of her bike big enough for four loaves. Five, if ambitious enough. Cycling through the frost like she's done this a hundred times. Nobody gets that confidence on their first bread run. She didn't even look my way. Professionals never do.
+Exhibit A: Bobble hat, collar pulled up to the chin, a basket on the front of her bike big enough for four loaves. Five, if ambitious enough. Cycling through the frost like she's done this a hundred times. Nobody gets that confidence on their first bread run. She didn't even look my way. Professionals never do.
 
 [[gallery]]
 photos/photo-2.jpg
