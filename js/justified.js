@@ -36,6 +36,7 @@
   /* Process a gallery's imgs array into justified pairs */
   function processGallery(g, imgs) {
     imgs = imgs || Array.from(g.querySelectorAll(':scope > .gallery-img'));
+    if (imgs.length <= 1) return;   /* single-image galleries keep natural aspect ratio */
     var W = containerW(g);
 
     for (var i = 0; i < imgs.length; i += 2) {
