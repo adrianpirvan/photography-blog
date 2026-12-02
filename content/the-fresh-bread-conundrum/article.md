@@ -21,11 +21,27 @@ Which brings me to today's conundrum. I'm an adult now, and I know day drinking 
 
 Hence my envy. What do they know that I don't? So, on a few early mornings, I went out in Haarlem to investigate, and what I found was some really suspicious behaviour.
 
+[[gallery]]
+photos/photo-1.jpg
+[[/gallery]]
+
 <strong>Exhibit A:</strong> Hat pulled down, scarf up to the nose, a crate on the front of her bike big enough for four loaves. Five, if ambitious enough. Cycling through the frost like she's done this a hundred times. Nobody gets that confidence on their first bread run. She didn't even look my way. Professionals never do.
+
+[[gallery]]
+photos/photo-2.jpg
+[[/gallery]]
 
 <strong>Exhibit B:</strong> I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog is sniffing out the dough.
 
+[[gallery]]
+photos/photo-3.jpg
+[[/gallery]]
+
 "Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!"
+
+[[gallery]]
+photos/photo-4.jpg
+[[/gallery]]
 
 "With a trolley, coming from the market, on a Saturday morning. Case closed."
 
@@ -33,12 +49,6 @@ If this isn't enough evidence for you, you clearly don't have what it takes for 
 
 For some, it's warm, just right to bring home. For others, it's cold, and carried out of duty. The thing about it is that once it's in the bag, nobody can tell what kind it is. But the morning light doesn't care which one it is. It lands on all of them the same way.
 
----
-
-## Photos
-
-- photos/photo-1.jpg
-- photos/photo-2.jpg
-- photos/photo-3.jpg
-- photos/photo-4.jpg
-- photos/photo-5.jpg
+[[gallery]]
+photos/photo-5.jpg
+[[/gallery]]
