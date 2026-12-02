@@ -89,8 +89,9 @@
       const posStyle   = position ? ` style="object-position: ${position}"` : '';
       return `<img class="gallery-img" src="${src}"${srcsetAttr} alt="" loading="${loading}" draggable="false"${posStyle}>`;
     }).join('');
-    const extraClass = section.layout !== 'default' ? ` inline-gallery--${section.layout}` : '';
-    return `<div class="inline-gallery${extraClass}">${imgs}</div>`;
+    const extraClass   = section.layout !== 'default' ? ` inline-gallery--${section.layout}` : '';
+    const singleClass  = section.images.length === 1 ? ' inline-gallery--single' : '';
+    return `<div class="inline-gallery${extraClass}${singleClass}">${imgs}</div>`;
   }
 
   function buildLookbookGallery(images, loading, layout = 'lookbook') {

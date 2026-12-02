@@ -130,6 +130,11 @@
   margin-bottom: 64px;
 }
 
+/* Single-image gallery: tight gap below (caption groups with photo above it) */
+.inline-gallery--single {
+  margin-bottom: 20px;
+}
+
 /* Row-split variant: first 2 items on row 1, rest on row 2 */
 .inline-gallery--split-2 .gallery-img:nth-child(1) {
   flex-basis: calc(60% - 4px);
@@ -366,6 +371,10 @@
   .inline-gallery > .gallery-img:only-child {
     height: auto;
     min-width: 0;
+  }
+
+  .inline-gallery--single {
+    margin-bottom: 12px;
   }
 
   .inline-gallery--lookbook,
