@@ -25,25 +25,25 @@ Hence my envy. What do they know that I don't? So, on a few early mornings, I we
 photos/photo-1.jpg
 [[/gallery]]
 
-<strong>Exhibit A:</strong> Hat pulled down, scarf up to the nose, a crate on the front of her bike big enough for four loaves. Five, if ambitious enough. Cycling through the frost like she's done this a hundred times. Nobody gets that confidence on their first bread run. She didn't even look my way. Professionals never do.
+Exhibit A: Hat pulled down, scarf up to the nose, a crate on the front of her bike big enough for four loaves. Five, if ambitious enough. Cycling through the frost like she's done this a hundred times. Nobody gets that confidence on their first bread run. She didn't even look my way. Professionals never do.
 
 [[gallery]]
 photos/photo-2.jpg
 [[/gallery]]
 
-<strong>Exhibit B:</strong> I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog is sniffing out the dough.
+I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog is sniffing out the dough.
 
 [[gallery]]
 photos/photo-3.jpg
 [[/gallery]]
 
-"Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!"
+Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!
 
 [[gallery]]
 photos/photo-4.jpg
 [[/gallery]]
 
-"With a trolley, coming from the market, on a Saturday morning. Case closed."
+With a trolley, coming from the market, on a Saturday morning. Case closed.
 
 If this isn't enough evidence for you, you clearly don't have what it takes for this kind of mission. Because the first thing you learn in this line of work is that everyone is carrying a loaf of some kind.
 

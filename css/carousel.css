@@ -190,6 +190,14 @@
   opacity: 0.92;
 }
 
+/* Single-image gallery: preserve natural aspect ratio instead of cropping */
+.inline-gallery:has(> .gallery-img:only-child) .gallery-img {
+  height: auto;
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
 /* ---- Lookbook variant — featured left, thumbs right ---- */
 
 .inline-gallery--lookbook {
