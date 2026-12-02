@@ -190,11 +190,8 @@
   opacity: 0.92;
 }
 
-/* Single-image gallery: exact hover area, consistent portrait height */
-.inline-gallery:has(> .gallery-img:only-child) {
-  justify-content: center;
-}
-.inline-gallery:has(> .gallery-img:only-child) .gallery-img {
+/* Single-image gallery: natural aspect ratio, exact hover area */
+.inline-gallery > .gallery-img:only-child {
   flex: 0 0 auto;
   width: auto;
   max-width: 100%;
@@ -202,6 +199,8 @@
   max-height: 85vh;
   min-width: 0;
   object-fit: initial;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ---- Lookbook variant — featured left, thumbs right ---- */
@@ -362,6 +361,11 @@
   .gallery-img {
     height: 160px;
     min-width: 80px;
+  }
+
+  .inline-gallery > .gallery-img:only-child {
+    height: auto;
+    min-width: 0;
   }
 
   .inline-gallery--lookbook,
