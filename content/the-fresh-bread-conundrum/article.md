@@ -11,6 +11,8 @@ Why such strong feelings about such a mundane activity?
 
 It's rewind time.
 
+<img src="content/the-fresh-bread-conundrum/photos/rewind.gif">
+
 As a kid in newly post-communist Romania, I had the luxury of growing up during a nation-wide neighbourhood bakery boom, which unfortunately died out soon with the shift towards mass commercialisation in the 2000s and 2010s, slowly squeezing out most of them. The one closest to us, which for some reason my family decided to call "the Turks" despite the people running it being as Romanian as my grandma's <em>sarmale</em> (cabbage rolls, originally Turkish, ironic pun intended), was 550 meters away.
 
 Leaving aside the "whose sarmale are better" debate (grandma doesn't need external validation), "the Turks" made the warmest, freshest, crispiest-on-the-outside-softest-on-the-inside loaves of bread overly inflated money could buy. I can only assume the price difference from a normal bread, and two very hungry boys devouring it before the food even reached the plates, made it an unsustainable everyday luxury. That's why, instead of watching us eat it plain, my family started buying it only to make <em>călivie</em>.
