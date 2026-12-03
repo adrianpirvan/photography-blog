@@ -231,7 +231,8 @@
     if (!main) return;
 
     try {
-      const manifest = await fetch('content/posts.json', { cache: 'no-cache' }).then(r => r.json());
+      const raw = await fetch('content/posts.json', { cache: 'no-cache' }).then(r => r.json());
+      const manifest = raw.filter(p => !p.hidden);
 
       // Fetch all markdown files in parallel, bypassing cache so edits show up on refresh
       const texts = await Promise.all(
