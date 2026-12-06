@@ -33,6 +33,46 @@
     img.style.minWidth = '0';
   }
 
+  /* Process a 4-col gallery: justified single row keyed off actual aspect ratios.
+     Runs on all viewport widths; falls back to CSS 2-col layout on mobile. */
+  function process4Col(g) {
+    var cols = Array.from(g.querySelectorAll(':scope > .fourcol-col'));
+    var imgs = cols.map(function (col) {
+      return col.querySelector('.gallery-img');
+    }).filter(Boolean);
+
+    if (window.innerWidth <= BREAKPOINT) {
+      /* mobile: clear any desktop JS styles, let CSS handle 2-col layout */
+      cols.forEach(function (col) { col.style.flex = col.style.width = ''; });
+      imgs.forEach(function (img)  { img.style.height = ''; });
+      g.style.opacity = '1';
+      return;
+    }
+
+    if (!imgs.length) { g.style.opacity = '1'; return; }
+
+    var cs    = window.getComputedStyle(g);
+    var W     = g.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    var avail = W - (imgs.length - 1) * 8; /* 8px matches CSS gap on .inline-gallery--4-col */
+
+    var aspects = imgs.map(function (img) {
+      return (img.naturalWidth && img.naturalHeight)
+        ? img.naturalWidth / img.naturalHeight
+        : 1.5;
+    });
+    var sumAR = aspects.reduce(function (a, b) { return a + b; }, 0);
+    var h     = Math.round(Math.min(600, Math.max(300, avail / sumAR)));
+
+    cols.forEach(function (col, i) {
+      var w = Math.round(h * aspects[i]);
+      col.style.flex  = '0 0 ' + w + 'px';
+      col.style.width = w + 'px';
+      imgs[i].style.height = h + 'px';
+    });
+
+    g.style.opacity = '1';
+  }
+
   /* Process a gallery's imgs array into justified pairs */
   function processGallery(g, imgs) {
     imgs = imgs || Array.from(g.querySelectorAll(':scope > .gallery-img'));
@@ -150,6 +190,12 @@
   }
 
   document.addEventListener('posts:loaded', function () {
+    /* 4-col galleries: justified single row, runs at all viewport widths */
+    document.querySelectorAll('.inline-gallery--4-col').forEach(function (g) {
+      var imgs = Array.from(g.querySelectorAll('.gallery-img'));
+      whenLoaded(imgs, function () { process4Col(g); });
+    });
+
     if (window.innerWidth > BREAKPOINT) return;
 
     /* Each gallery watches only its own images and reveals itself independently.
@@ -228,6 +274,8 @@
     timer = setTimeout(function () {
       if (window.innerWidth > BREAKPOINT) reset();
       else run();
+      /* 4-col: recalculate justified widths at every viewport size */
+      document.querySelectorAll('.inline-gallery--4-col').forEach(process4Col);
     }, 150);
   });
 

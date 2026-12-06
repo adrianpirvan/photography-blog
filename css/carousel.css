@@ -5,7 +5,7 @@
 .carousel-wrapper {
   position: relative;
   overflow: hidden;
-  margin: 8px 0 0;
+  margin: 8px 0 64px;
 }
 
 .carousel-wrapper::before,
@@ -64,15 +64,13 @@
   cursor: grabbing;
 }
 
-/* Individual carousel images */
+/* Individual carousel images — natural aspect ratio at carousel height */
 .carousel-img {
-  flex: 0 0 calc((46vw - 6px) * var(--w-mult, 1));
-  width: calc((46vw - 6px) * var(--w-mult, 1));
+  flex: 0 0 auto;
   height: 100%;
-  object-fit: cover;
+  width: auto;
   display: block;
   cursor: pointer;
-  /* pointer-events enabled so clicks work; drag threshold handled in JS */
 }
 
 /* Edge spacing — gives editorial feel */
@@ -93,8 +91,8 @@
   }
 
   .carousel-img {
-    flex: 0 0 calc(70vw * var(--w-mult, 1));
-    width: calc(70vw * var(--w-mult, 1));
+    flex: 0 0 auto;
+    width: auto;
   }
 }
 
@@ -108,8 +106,8 @@
   }
 
   .carousel-img {
-    flex: 0 0 calc(86vw * var(--w-mult, 1));
-    width: calc(86vw * var(--w-mult, 1));
+    flex: 0 0 auto;
+    width: auto;
   }
 
   .carousel-wrapper::before,
@@ -350,31 +348,98 @@
   min-width: 120px;
 }
 
-/* ---- Caption-side variant: portrait photo + text side by side ---- */
+/* ============================================
+   4-COL GALLERY — static grid, photo + caption per column
+   ============================================ */
 
-.inline-gallery--caption-left,
-.inline-gallery--caption-right {
+.inline-gallery--4-col {
   display: flex;
-  align-items: center;
-  gap: 48px;
-  padding: 0 64px;
+  gap: 8px;
+  padding: 0 32px;
   margin-bottom: 64px;
-  flex-wrap: nowrap;
+  align-items: flex-start;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Fixed equal height — ~17vw matches natural 3:2 landscape ratio at 4-col width */
+.inline-gallery--4-col .gallery-img {
+  width: 100%;
+  height: clamp(160px, 17vw, 240px);
+  flex: none;
+  min-width: 0;
+  object-fit: cover;
+}
+
+.fourcol-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fourcol-caption {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--gray-medium);
+  font-style: italic;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .inline-gallery--4-col {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .fourcol-col {
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .inline-gallery--4-col .gallery-img {
+    height: clamp(100px, 33vw, 200px);
+  }
+}
+
+/* ---- Caption-side variant: portrait photo (75%) + text (25%) via CSS Grid ---- */
+
+.inline-gallery--caption-right {
+  display: grid !important;
+  grid-template-columns: 3fr 1fr;
+  column-gap: 32px;
+  align-items: start;
+  max-width: var(--content-max);
+  margin: 0 auto 64px;
+  padding: 0 32px;
 }
 
 .inline-gallery--caption-left {
-  flex-direction: row-reverse;
+  display: grid !important;
+  grid-template-columns: 1fr 3fr;
+  column-gap: 32px;
+  align-items: start;
+  max-width: var(--content-max);
+  margin: 0 auto 64px;
+  padding: 0 32px;
 }
 
-.caption-side-photo {
-  flex: 0 0 auto;
+/* caption-left: photo is second in DOM but goes in the right (wider) column */
+.inline-gallery--caption-left .caption-side-photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.inline-gallery--caption-left .caption-side-text {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .caption-side-photo .gallery-img {
   display: block;
-  height: clamp(300px, 60vh, 640px);
-  width: auto;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
   cursor: pointer;
   transition: opacity 0.2s;
 }
@@ -384,7 +449,6 @@
 }
 
 .caption-side-text {
-  flex: 1;
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.82;
@@ -399,30 +463,31 @@
 @media (max-width: 900px) {
   .inline-gallery--caption-left,
   .inline-gallery--caption-right {
-    gap: 32px;
     padding: 0 32px;
-  }
-
-  .caption-side-photo .gallery-img {
-    height: clamp(240px, 50vh, 500px);
+    column-gap: 24px;
   }
 }
 
 @media (max-width: 600px) {
   .inline-gallery--caption-left,
   .inline-gallery--caption-right {
-    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
     padding: 0 20px;
     margin-bottom: 40px;
-    gap: 16px;
-    align-items: flex-start;
+    column-gap: 0;
+    row-gap: 12px;
   }
 
-  .caption-side-photo .gallery-img {
-    height: auto;
-    width: 100%;
-    max-height: none;
-    object-fit: cover;
+  .inline-gallery--caption-left .caption-side-photo,
+  .inline-gallery--caption-right .caption-side-photo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  .inline-gallery--caption-left .caption-side-text,
+  .inline-gallery--caption-right .caption-side-text {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
   }
 
   .caption-side-text {
@@ -534,6 +599,36 @@
   -webkit-user-select: none;
 }
 
+/* Caption — appears to the right of the image when present */
+.lb-caption {
+  max-width: 200px;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgba(0, 0, 0, 0.45);
+  padding-left: 28px;
+  margin: 0;
+}
+
+.lb-caption:empty {
+  display: none;
+}
+
+.lightbox.has-caption .lb-img {
+  max-width: 68vw;
+}
+
+@media (max-width: 700px) {
+  .lb-caption {
+    display: none;
+  }
+
+  .lightbox.has-caption .lb-img {
+    max-width: 92vw;
+  }
+}
+
 /* Navigation arrows */
 .lb-prev,
 .lb-next {
@@ -629,9 +724,3 @@
   }
 }
 
-@media (min-width: 601px) {
-  [data-slug="tenerife-may-2026"] .post-body {
-    max-width: 1280px;
-    padding: 0 64px;
-  }
-}

@@ -1,4 +1,4 @@
-# Snowbound in Amsterdamse Bos, | an Unlikely Winter Surprise
+# Snowbound in Amsterdamse Bos, an Unlikely Winter Surprise
 
 **Category:** Life
 **Date:** 05/01/26

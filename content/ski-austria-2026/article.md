@@ -1,4 +1,4 @@
-# Crossing Austrian Mountains, | One Lift at a Time
+# Crossing Austrian Mountains, One Lift at a Time
 
 **Category:** Travel
 **Date:** Jan '26

@@ -55,6 +55,25 @@
       if (textBefore) sections.push({ type: 'text', content: textBefore });
 
       const layout = match[1].trim() || 'default';
+
+      // 4-col: blank-line-separated groups, each group is a photo path + caption lines
+      if (layout === '4-col') {
+        const rawContent = match[2].trim();
+        const groups = rawContent.split(/\n[ \t]*\n+/)
+          .map(g => g.trim())
+          .filter(Boolean);
+        const cols = groups.map(group => {
+          const lines = group.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          const rawSrc = lines[0];
+          const src = rawSrc.startsWith('http') ? rawSrc : `content/${slug}/${rawSrc}`;
+          const caption = lines.slice(1).join(' ');
+          return { src, caption };
+        });
+        sections.push({ type: 'gallery', layout: '4-col', cols });
+        lastIndex = match.index + match[0].length;
+        continue;
+      }
+
       const isCaptionSide = layout === 'caption-left' || layout === 'caption-right';
       const rawLines = match[2].trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
@@ -88,29 +107,65 @@
     const { images, layout, caption } = section;
     const img = images[0];
     const srcsetAttr = img.src.startsWith('http') ? '' : ` srcset="${webpSrcset(img.src)}" sizes="(max-width: 600px) 100vw, 50vw"`;
-    const imgHtml = `<img class="gallery-img" src="${img.src}"${srcsetAttr} alt="" loading="${loading}" draggable="false">`;
-    const captionHtml = caption
-      ? `<div class="caption-side-text">${caption.split(/\n\n+/).map(p => `<p>${p.trim()}</p>`).join('')}</div>`
+    const isLeft = layout === 'caption-left';
+    const gridStyle = `display:grid;grid-template-columns:${isLeft ? '1fr 3fr' : '3fr 1fr'};column-gap:32px;max-width:860px;margin:0 auto 64px;padding:0 32px;align-items:start;`;
+    const photoStyle = isLeft ? 'grid-column:2;grid-row:1;' : '';
+    const textStyle  = isLeft ? 'grid-column:1;grid-row:1;' : '';
+    const imgEl = `<img class="gallery-img" src="${img.src}"${srcsetAttr} alt="" loading="${loading}" draggable="false" style="width:100%;height:auto;display:block;">`;
+    const captionEl = caption
+      ? `<div class="caption-side-text" style="${textStyle}">${caption.split(/\n\n+/).map(p => `<p>${p.trim()}</p>`).join('')}</div>`
       : '';
-    return `<div class="inline-gallery inline-gallery--${layout}"><div class="caption-side-photo">${imgHtml}</div>${captionHtml}</div>`;
+    return `<div class="inline-gallery inline-gallery--${layout}" style="${gridStyle}"><div class="caption-side-photo" style="${photoStyle}">${imgEl}</div>${captionEl}</div>`;
+  }
+
+  function build4ColGallery(section, loading) {
+    const { cols } = section;
+    const columnsHtml = cols.map(({ src, caption }, i) => {
+      const imgLoading = i === 0 ? loading : 'lazy';
+      const hdSrc = src.startsWith('http') ? src : src.replace(/\.[^.]+$/, '') + '-2400.webp';
+      const srcsetAttr = src.startsWith('http') ? '' : ` srcset="${webpSrcset(src)}" sizes="(max-width: 600px) 46vw, (max-width: 900px) 25vw, 20vw"`;
+      const imgHtml = `<img class="gallery-img fourcol-img" src="${src}"${srcsetAttr} data-hd-src="${hdSrc}" alt="" loading="${imgLoading}" draggable="false">`;
+      const captionHtml = caption ? `<p class="fourcol-caption">${caption}</p>` : '';
+      return `<div class="fourcol-col">${imgHtml}${captionHtml}</div>`;
+    }).join('\n      ');
+    return `<div class="inline-gallery inline-gallery--4-col">\n      ${columnsHtml}\n    </div>`;
   }
 
   function buildInlineGallery(section, loading) {
-    if (section.layout === 'caption-left' || section.layout === 'caption-right') return buildCaptionSideGallery(section, loading);
-    if (section.layout === 'lookbook' || section.layout === 'lookbook-alt') return buildLookbookGallery(section.images, loading, section.layout);
-    if (section.layout.startsWith('lookbook-v2')) {
-      const rightCount = parseInt(section.layout.split(/\s+/)[1]) || 0;
-      return buildLookbookV2Gallery(section.images, loading, rightCount);
+    if (section.layout === '4-col') return build4ColGallery(section, loading);
+
+    const { images, caption } = section;
+
+    // Single image: render centered, not as a scrolling carousel
+    if (images.length === 1) {
+      const { src, position } = images[0];
+      const hdSrc = src.startsWith('http') ? src : src.replace(/\.[^.]+$/, '') + '-2400.webp';
+      const srcsetAttr = src.startsWith('http') ? '' : ` srcset="${webpSrcset(src)}" sizes="(max-width: 600px) 90vw, 70vw"`;
+      const posStyle = position ? ` style="object-position:${position}"` : '';
+      return `
+    <div class="inline-gallery">
+      <img class="gallery-img" src="${src}"${srcsetAttr} data-hd-src="${hdSrc}" alt="" loading="${loading}" draggable="false"${posStyle}>
+    </div>`;
     }
 
-    const imgs = section.images.map(({ src, position }) => {
-      const srcsetAttr = src.startsWith('http') ? '' : ` srcset="${webpSrcset(src)}" sizes="(max-width: 600px) 100vw, (max-width: 900px) 80vw, 60vw"`;
-      const posStyle   = position ? ` style="object-position: ${position}"` : '';
-      return `<img class="gallery-img" src="${src}"${srcsetAttr} alt="" loading="${loading}" draggable="false"${posStyle}>`;
-    }).join('');
-    const extraClass   = section.layout !== 'default' ? ` inline-gallery--${section.layout}` : '';
-    const singleClass  = section.images.length === 1 ? ' inline-gallery--single' : '';
-    return `<div class="inline-gallery${extraClass}${singleClass}">${imgs}</div>`;
+    const carouselImgs = images.map(({ src, position }, i) => {
+      const imgLoading = i === 0 ? loading : 'lazy';
+      const hdSrc = src.startsWith('http') ? src : src.replace(/\.[^.]+$/, '') + '-2400.webp';
+      const srcsetAttr = src.startsWith('http') ? '' : ` srcset="${webpSrcset(src)}" sizes="(max-width: 600px) 86vw, (max-width: 900px) 70vw, 46vw"`;
+      const posStyle = position ? ` style="object-position:${position}"` : '';
+      return `<img class="carousel-img" src="${src}"${srcsetAttr} data-hd-src="${hdSrc}" alt="" loading="${imgLoading}" draggable="false"${posStyle}>`;
+    }).join('\n        ');
+
+    const captionHtml = caption
+      ? `\n    <div class="post-body">${caption.split(/\n\n+/).map(p => `<p>${p.trim()}</p>`).join('')}</div>`
+      : '';
+
+    return `
+    <div class="carousel-wrapper">
+      <div class="photo-carousel" role="region" aria-label="Post photos, scroll horizontally">
+        ${carouselImgs}
+      </div>
+    </div>${captionHtml}`;
   }
 
   function buildLookbookGallery(images, loading, layout = 'lookbook') {

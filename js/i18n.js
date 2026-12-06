@@ -36,8 +36,8 @@ window.translations = {
     'post3.body':  '<p>Brought the car from Romania to the Netherlands, and decided to sneak in a short vacation along the way. Somewhere between \u201cthis trip is practical\u201d and \u201cwhy is the weather like this,\u201d we stopped in Alpbach for a couple of days. It rained the whole time, because of course it did. But from time to time the fog was showing up turning the place into a moody postcard factory. Wooden cabins, winding roads, mist everywhere. Not bad for a detour.</p>',
 
     /* — About page — */
-    'about.p1': 'I created this little corner of the internet to stay connected with the people I care about, without getting sucked into the social media vortex. Here I share my favorite shots, small adventures, and moments that made me stop and look twice.',
-    'about.p2': 'No algorithms, no hashtags, just a quiet space for photos and the stories they carry.',
+    'about.p1': 'I created this little corner of the internet to stay connected with the people I care about, without getting sucked into the social media vortex. Here I share my favourite shots, small adventures, and whatever else catches my eye.',
+    'about.p2': 'No algorithms, no hashtags, just photos and the stories they carry.',
 
     /* — Prints page — */
     'hero.title':        'Prints<br>&amp; Pixels',

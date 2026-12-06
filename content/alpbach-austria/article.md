@@ -1,4 +1,4 @@
-# Alpbach - Austria, | Between Two Rains
+# Alpbach, Austria - Between Two Rains
 
 **Category:** Travel
 **Date:** Apr '25

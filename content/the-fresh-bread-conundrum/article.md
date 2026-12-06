@@ -23,32 +23,25 @@ Which brings me to today's conundrum. I'm an adult now, and I know that day-drin
 
 Hence my envy. What do people do with a loaf of bread? So, on a few early mornings, I went out in Haarlem to investigate, and what I found was some really suspicious behaviour.
 
-[[gallery caption-right]]
+[[gallery 4-col]]
 photos/photo-1.jpg
-<strong>Exhibit A:</strong> Beanie pulled down, scarf up to the nose, a crate on the bike big enough for a dozen loaves. This lady is not on her first bread run. The only other person on the street, I point my camera towards her. She doesn't even look my way. A true professional.
-[[/gallery]]
+Exhibit A: Beanie pulled down, scarf up to the nose, a crate on the bike big enough for a dozen loaves. This lady is not on her first bread run. The only other person on the street, I point my camera towards her. She doesn't even look my way. A true professional.
 
-[[gallery]]
 photos/photo-2.jpg
-[[/gallery]]
+I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog sniffed out the dough.
 
-<em>I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog sniffed out the dough.</em>
-
-[[gallery caption-left]]
 photos/photo-3.jpg
-<em>"Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!"</em>
-[[/gallery]]
+"Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!"
 
-[[gallery caption-right]]
 photos/photo-4.jpg
-<em>"Saturday morning. A trolley. Coming from the market. I rest my case."</em>
+"Saturday morning. A trolley. Coming from the market. I rest my case."
 [[/gallery]]
 
 If this isn't enough evidence for you, you clearly lack what it takes for this kind of mission. Because the first thing you learn in this line of work is that everyone is carrying a loaf of some kind. Sometimes it gives itself away by smell. Other times, it's so well concealed that you'd never know it was there.
 
 If you're lucky, it's warm, fresh from the bakery, and you can't wait to share it with others. But sometimes it's cold, bought and carried out of duty, or has been sitting in your bag for so long that you're almost afraid to unwrap it and see what it's become.
 
-The thing about it is, once it's in the bag, nobody can tell. We go about our days, passing one another in the street, each carrying things that rarely show on the outside. Perhaps it's worth remembering that there's always a chance we're missing something. After all, we'll never know the full story.
+The thing about it is, once it's in the bag, nobody can tell. I go about my days, you go about yours, each carrying things that don't show on the outside. Perhaps it's worth remembering that there's always a chance we're missing something. After all, we'll never know the full story.
 
 I, too, was carrying one or two loaves those mornings. I don't remember which kind. But I served mine with a bit of light.
 

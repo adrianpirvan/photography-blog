@@ -22,6 +22,7 @@ document.addEventListener('posts:loaded', () => {
       </svg>
     </button>
     <img class="lb-img" src="" alt="">
+    <p class="lb-caption"></p>
     <button class="lb-next" aria-label="Next photo">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="9 18 15 12 9 6"/>
@@ -32,6 +33,7 @@ document.addEventListener('posts:loaded', () => {
   document.body.appendChild(lightbox);
 
   const lbImg     = lightbox.querySelector('.lb-img');
+  const lbCaption = lightbox.querySelector('.lb-caption');
   const lbPrev    = lightbox.querySelector('.lb-prev');
   const lbNext    = lightbox.querySelector('.lb-next');
   const lbClose   = lightbox.querySelector('.lb-close');
@@ -56,6 +58,9 @@ document.addEventListener('posts:loaded', () => {
   function renderLbImage() {
     lbImg.src = lbImages[lbIndex].src;
     lbImg.alt = lbImages[lbIndex].alt;
+    const caption = lbImages[lbIndex].caption || '';
+    lbCaption.textContent = caption;
+    lightbox.classList.toggle('has-caption', !!caption);
     lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
     lbPrev.classList.toggle('hidden', lbIndex === 0);
     lbNext.classList.toggle('hidden', lbIndex === lbImages.length - 1);
@@ -111,9 +116,12 @@ document.addEventListener('posts:loaded', () => {
     const imgs = Array.from(gallery.querySelectorAll('.gallery-img'));
     const lbData = imgs.map(img => {
       const isLocal = img.src.startsWith(location.origin + '/');
+      const col = img.closest('.fourcol-col');
+      const captionEl = col && col.querySelector('.fourcol-caption');
       return {
         src: isLocal ? img.src.replace(/\.[^.]+$/, '') + '-2400.webp' : img.src,
-        alt: img.alt
+        alt: img.alt,
+        caption: captionEl ? captionEl.textContent.trim() : ''
       };
     });
     imgs.forEach((img, index) => {

@@ -25,6 +25,7 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 body {
@@ -54,15 +55,18 @@ img {
 
 .post {
   padding-top: 80px;
+  overflow: hidden;
 }
 
 .post-meta {
-  text-align: center;
+  text-align: left;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray-medium);
-  margin-bottom: 22px;
+  margin: 0 auto 22px;
+  max-width: 860px;
+  padding: 0 32px;
   font-weight: 700;
 }
 
@@ -70,12 +74,17 @@ img {
   font-family: var(--font-serif);
   font-size: clamp(1.8rem, 3.2vw, 2.6rem);
   font-weight: 700;
-  text-align: center;
+  text-align: left;
   line-height: 1.15;
   max-width: 860px;
   margin: 0 auto 32px;
   padding: 0 32px;
   letter-spacing: -0.015em;
+}
+
+/* Forced title breaks (| in article.md) are suppressed — text wraps naturally */
+.post-title br {
+  display: none;
 }
 
 /* Mobile-only title break: || in article.md → hidden span on desktop, block on mobile */
@@ -89,8 +98,10 @@ img {
   }
 }
 
+
+
 .post-body {
-  text-align: center;
+  text-align: left;
   max-width: var(--content-max);
   margin: 0 auto 64px;
   padding: 0 32px;

@@ -1,4 +1,4 @@
-# A Room That Had | No Right to Be Beautiful
+# A Room That Had No Right to Be Beautiful
 
 **Category:** Life
 **Date:** 20/03/26
