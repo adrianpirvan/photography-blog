@@ -55,19 +55,26 @@
       if (textBefore) sections.push({ type: 'text', content: textBefore });
 
       const layout = match[1].trim() || 'default';
-      const images = match[2].trim().split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(Boolean)
-        .map(line => {
-          const featured = line.startsWith('*');
-          const rest     = featured ? line.slice(1) : line;
-          const parts    = rest.trim().split(/\s+/);
-          const src      = parts[0].startsWith('http') ? parts[0] : `content/${slug}/${parts[0]}`;
-          const position = parts.length > 1 ? parts.slice(1).join(' ') : null;
-          return { src, featured, position };
-        });
+      const isCaptionSide = layout === 'caption-left' || layout === 'caption-right';
+      const rawLines = match[2].trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
-      sections.push({ type: 'gallery', layout, images });
+      let imageLines = rawLines;
+      let caption    = '';
+      if (isCaptionSide) {
+        imageLines = rawLines.filter(l => /^(\*?)photos\//.test(l) || /^https?:\/\//.test(l));
+        caption    = rawLines.filter(l => !/^(\*?)photos\//.test(l) && !/^https?:\/\//.test(l)).join('\n\n');
+      }
+
+      const images = imageLines.map(line => {
+        const featured = line.startsWith('*');
+        const rest     = featured ? line.slice(1) : line;
+        const parts    = rest.trim().split(/\s+/);
+        const src      = parts[0].startsWith('http') ? parts[0] : `content/${slug}/${parts[0]}`;
+        const position = parts.length > 1 ? parts.slice(1).join(' ') : null;
+        return { src, featured, position };
+      });
+
+      sections.push({ type: 'gallery', layout, images, caption });
       lastIndex = match.index + match[0].length;
     }
 
@@ -77,7 +84,19 @@
     return sections;
   }
 
+  function buildCaptionSideGallery(section, loading) {
+    const { images, layout, caption } = section;
+    const img = images[0];
+    const srcsetAttr = img.src.startsWith('http') ? '' : ` srcset="${webpSrcset(img.src)}" sizes="(max-width: 600px) 100vw, 50vw"`;
+    const imgHtml = `<img class="gallery-img" src="${img.src}"${srcsetAttr} alt="" loading="${loading}" draggable="false">`;
+    const captionHtml = caption
+      ? `<div class="caption-side-text">${caption.split(/\n\n+/).map(p => `<p>${p.trim()}</p>`).join('')}</div>`
+      : '';
+    return `<div class="inline-gallery inline-gallery--${layout}"><div class="caption-side-photo">${imgHtml}</div>${captionHtml}</div>`;
+  }
+
   function buildInlineGallery(section, loading) {
+    if (section.layout === 'caption-left' || section.layout === 'caption-right') return buildCaptionSideGallery(section, loading);
     if (section.layout === 'lookbook' || section.layout === 'lookbook-alt') return buildLookbookGallery(section.images, loading, section.layout);
     if (section.layout.startsWith('lookbook-v2')) {
       const rightCount = parseInt(section.layout.split(/\s+/)[1]) || 0;

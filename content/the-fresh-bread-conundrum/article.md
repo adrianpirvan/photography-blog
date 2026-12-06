@@ -5,9 +5,11 @@
 
 ---
 
-Bread. Somewhere in the depths of my being lurks a ridiculous amount of envy for people who casually buy a loaf of fresh bread on a weekend morning. Why such strong feelings about such a mundane activity?
+Bread...
 
-It's rewind time.
+Somewhere in the depths of my being lurks a ridiculous amount of envy for people who casually buy a loaf of fresh bread from their favourite bakery on a weekend morning. Why such strong feelings about such a mundane activity?
+
+It's rewind time
 
 <img src="content/the-fresh-bread-conundrum/photos/rewind.gif">
 
@@ -17,37 +19,38 @@ Leaving aside the "whose sarmale are better" debate (grandma doesn't need extern
 
 Unless you're at least a second-degree relative of mine, you might not know what <em>călivie</em> is, and that might be a good thing for you. What it involves is taking the above-mentioned fresh, warm loaf, tearing it by hand into half-fist-sized pieces, pouring the worst homemade wine you have over it, and then adding plenty of sugar. Even if you're not offended by the idea of feeding your ten-year-old wine-soaked bread, you might be disgusted by the idea of eating soggy bread. I assure you, you'd be wrong on both counts. There is no dish on earth more heavenly. It is, after all, God's body and blood, with lots of sugar on top.
 
-Which brings me to today's conundrum. I'm an adult now, and I know day drinking wine-soaked bread with sugar isn't a healthy life choice. But I love bread. I love it even more when it's fresh out of the oven. And yet, for the life of me, I can never find a good reason to buy a loaf. I simply don't know what to do with it. I'd have to completely change my lifestyle to make room for it, which seems like quite a big change to make... for bread.
+Which brings me to today's conundrum. I'm an adult now, and I know that day-drinking wine-soaked bread with sugar isn't exactly a healthy life choice. Even more problematic, health and moral considerations aside, is that recreating the recipe is practically impossible today, because, and I apologise in advance for what may be perceived as blasphemy to my imaginary Dutch readers, I have yet to come across a loaf around here that comes remotely close. Sadly, even back in Romania, that kind of bread seems to have become a distant memory. Now, take away the possibility of making <em>călivie</em>, and what exactly is one supposed to do with a loaf of fresh bread? And please don't say spreads. Buying an entire loaf just to enjoy a few slices, and then watching the rest go stale before finding a use for it, seems rather wasteful.
 
-Hence my envy. What do they know that I don't? So, on a few early mornings, I went out in Haarlem to investigate, and what I found was some really suspicious behaviour.
+Hence my envy. What do people do with a loaf of bread? So, on a few early mornings, I went out in Haarlem to investigate, and what I found was some really suspicious behaviour.
 
-[[gallery]]
+[[gallery caption-right]]
 photos/photo-1.jpg
+<strong>Exhibit A:</strong> Beanie pulled down, scarf up to the nose, a crate on the bike big enough for a dozen loaves. This lady is not on her first bread run. The only other person on the street, I point my camera towards her. She doesn't even look my way. A true professional.
 [[/gallery]]
-
-Exhibit A: Bobble hat, collar pulled up to the chin, a basket on the front of her bike big enough for four loaves. Five, if ambitious enough. Cycling through the frost like she's done this a hundred times. Nobody gets that confidence on their first bread run. She didn't even look my way. Professionals never do.
 
 [[gallery]]
 photos/photo-2.jpg
 [[/gallery]]
 
-I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog is sniffing out the dough.
+<em>I've heard of truffle-sniffing dogs, but I know this much: ain't no truffles on the goddamn sidewalk. I'm telling you, this dog sniffed out the dough.</em>
 
-[[gallery]]
+[[gallery caption-left]]
 photos/photo-3.jpg
+<em>"Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!"</em>
 [[/gallery]]
 
-Very suspicious. Nobody is looking over their shoulder like that unless they've got something to hide. Sir, show me the baguette!
-
-[[gallery]]
+[[gallery caption-right]]
 photos/photo-4.jpg
+<em>"Saturday morning. A trolley. Coming from the market. I rest my case."</em>
 [[/gallery]]
 
-With a trolley, coming from the market, on a Saturday morning. Case closed.
+If this isn't enough evidence for you, you clearly lack what it takes for this kind of mission. Because the first thing you learn in this line of work is that everyone is carrying a loaf of some kind. Sometimes it gives itself away by smell. Other times, it's so well concealed that you'd never know it was there.
 
-If this isn't enough evidence for you, you clearly don't have what it takes for this kind of mission. Because the first thing you learn in this line of work is that everyone is carrying a loaf of some kind.
+If you're lucky, it's warm, fresh from the bakery, and you can't wait to share it with others. But sometimes it's cold, bought and carried out of duty, or has been sitting in your bag for so long that you're almost afraid to unwrap it and see what it's become.
 
-For some, it's warm, just right to bring home. For others, it's cold, and carried out of duty. The thing about it is that once it's in the bag, nobody can tell what kind it is. But the morning light doesn't care which one it is. It lands on all of them the same way.
+The thing about it is, once it's in the bag, nobody can tell. We go about our days, passing one another in the street, each carrying things that rarely show on the outside. Perhaps it's worth remembering that there's always a chance we're missing something. After all, we'll never know the full story.
+
+I, too, was carrying one or two loaves those mornings. I don't remember which kind. But I served mine with a bit of light.
 
 [[gallery]]
 photos/photo-5.jpg
