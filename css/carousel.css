@@ -390,7 +390,7 @@
 @media (max-width: 600px) {
   .inline-gallery--4-col {
     flex-direction: column;
-    gap: 24px;
+    gap: 48px;
     margin-bottom: 40px;
   }
 
