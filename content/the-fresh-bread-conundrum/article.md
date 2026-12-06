@@ -1,7 +1,7 @@
 # The Fresh Bread Conundrum
 
 **Category:** Life
-**Date:** 30/11/26
+**Date:** Nov '26
 
 ---
 
