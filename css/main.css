@@ -251,6 +251,10 @@ img {
     padding-top: 48px;
   }
 
+  .post-meta {
+    padding: 0 20px;
+  }
+
   .post-title {
     font-size: 1.75rem;
     padding: 0 20px;

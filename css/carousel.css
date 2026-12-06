@@ -389,17 +389,19 @@
 
 @media (max-width: 600px) {
   .inline-gallery--4-col {
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    gap: 24px;
     margin-bottom: 40px;
   }
 
   .fourcol-col {
-    flex: 1 1 calc(50% - 6px);
+    flex: none;
+    width: 100%;
   }
 
   .inline-gallery--4-col .gallery-img {
-    height: clamp(100px, 33vw, 200px);
+    height: auto;
+    width: 100%;
   }
 }
 
