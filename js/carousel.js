@@ -164,14 +164,22 @@ document.addEventListener('posts:loaded', () => {
 
     // Listener on the carousel itself — no need to check isHovering, no window-level overhead
     carousel.addEventListener('wheel', (e) => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      // Vertical trackpad gesture (small deltaY, no deltaX) — let page scroll normally
+      if (absX === 0 && absY < 40) return;
+      const delta = absX > absY ? e.deltaX : e.deltaY;
       const atStart = targetScroll <= 0;
       const atEnd   = targetScroll + carousel.clientWidth >= carousel.scrollWidth - 1;
-      if (atStart && e.deltaY < 0) return;
-      if (atEnd   && e.deltaY > 0) return;
+      if (atStart && delta < 0) return;
+      if (atEnd   && delta > 0) return;
       e.preventDefault();
-      targetScroll += e.deltaY * 1.4;
+      targetScroll += delta * 1.4;
       targetScroll = Math.max(0, Math.min(targetScroll, carousel.scrollWidth - carousel.clientWidth));
       if (!rafId) rafId = requestAnimationFrame(animateScroll);
+      // Dismiss swipe hint on first scroll
+      const hint = carousel.parentElement && carousel.parentElement.querySelector('.swipe-hint');
+      if (hint) hint.classList.add('hidden');
     }, { passive: false });
 
     // ===== MOUSE DRAG =====
@@ -186,6 +194,9 @@ document.addEventListener('posts:loaded', () => {
       targetScroll      = carousel.scrollLeft;
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       carousel.classList.add('is-dragging');
+      // Dismiss swipe hint on first drag
+      const hint = carousel.parentElement && carousel.parentElement.querySelector('.swipe-hint');
+      if (hint) hint.classList.add('hidden');
     });
 
     document.addEventListener('mousemove', (e) => {
@@ -224,6 +235,9 @@ document.addEventListener('posts:loaded', () => {
       const dx = e.touches[0].clientX - touchStartX;
       const dy = e.touches[0].clientY - touchStartY;
       touchDistance = Math.sqrt(dx * dx + dy * dy);
+      // Dismiss swipe hint immediately on first scroll gesture
+      const hint = carousel.parentElement && carousel.parentElement.querySelector('.swipe-hint');
+      if (hint) hint.classList.add('hidden');
       // Scroll is handled natively via overflow-x: scroll + touch-action: pan-x
     }, { passive: true });
 

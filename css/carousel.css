@@ -714,6 +714,39 @@
 }
 
 /* ============================================
+   SWIPE HINT — mobile-only nudge, hides on first swipe
+   ============================================ */
+
+.swipe-hint {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+  color: rgba(0, 0, 0, 0.5);
+  animation: swipe-hint-pulse 1.2s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.swipe-hint.hidden {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes swipe-hint-pulse {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50%       { transform: translateY(-50%) translateX(7px); }
+}
+
+/* ============================================
    TENERIFE ARTICLE — Cap gallery width at 1280px
    On screens wider than a 13" MacBook, galleries stay
    at 1280px and centre rather than stretching full-width.
