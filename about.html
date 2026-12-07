@@ -120,8 +120,40 @@
       alt="Adrian Pirvan"
     >
     <div class="about-text">
-      <p data-i18n="about.p1">I created this little corner of the internet to stay connected with the people I care about, without getting sucked into the social media vortex. Here I share my favourite shots, small adventures, and whatever else catches my eye.</p>
-      <p data-i18n="about.p2">No algorithms, no hashtags, just photos and the stories they carry.</p>
+      <div class="about-bio">
+        <p data-i18n="about.p1">I created this little corner of the internet to stay connected with the people I care about, without getting sucked into the social media vortex. Here I share my favourite shots, small adventures, and whatever else catches my eye.</p>
+        <p data-i18n="about.p2">No algorithms, no hashtags, just photos and the stories they carry.</p>
+      </div>
+
+      <!-- ===== NEWSLETTER ===== -->
+      <div class="newsletter-block">
+        <p class="newsletter-heading">Get new stories by email</p>
+        <form id="newsletter-form" action="https://app.kit.com/forms/10295832/subscriptions" method="post" target="kit-iframe">
+          <div class="newsletter-row">
+            <input
+              type="text"
+              name="first_name"
+              placeholder="Your name"
+              autocomplete="given-name"
+              class="newsletter-input"
+              aria-label="First name"
+            >
+            <input
+              type="email"
+              name="email_address"
+              placeholder="your@email.com"
+              required
+              autocomplete="email"
+              class="newsletter-input"
+              aria-label="Email address"
+            >
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </div>
+          <p class="newsletter-note">No spam. Just new stories when I publish them. Unsubscribe anytime.</p>
+        </form>
+        <iframe name="kit-iframe" style="display:none;" aria-hidden="true" title="Newsletter signup target"></iframe>
+        <p class="newsletter-success" id="newsletter-success" hidden>You're in — I'll be in touch when I publish something new.</p>
+      </div>
     </div>
   </div>
 </main>
@@ -139,5 +171,12 @@
   </div>
 </div>
 <script src="js/cookie-consent.js"></script>
+<script>
+  document.getElementById('newsletter-form').addEventListener('submit', function() {
+    var form = this;
+    form.hidden = true;
+    document.getElementById('newsletter-success').hidden = false;
+  });
+</script>
 </body>
 </html>

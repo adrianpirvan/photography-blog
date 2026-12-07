@@ -146,6 +146,43 @@
 <script src="js/justified.js?v=12"></script>
 <script src="js/timeline.js"></script>
 
+<!-- ===== NEWSLETTER STICKY FOOTER ===== -->
+<div class="newsletter-footer" id="newsletter-footer">
+  <button class="newsletter-footer-toggle" id="newsletter-footer-toggle" aria-label="Show newsletter signup" aria-expanded="false">
+    <svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="1,7 7,1 13,7"/>
+      <polyline points="1,11 7,5 13,11"/>
+    </svg>
+  </button>
+  <div class="newsletter-footer-content">
+    <form class="newsletter-footer-form" id="newsletter-footer-form" action="https://app.kit.com/forms/10295832/subscriptions" method="post" target="kit-iframe-footer">
+      <span class="newsletter-footer-label">Get new stories by email</span>
+      <input type="text" name="first_name" placeholder="Your name" autocomplete="given-name" class="newsletter-input" aria-label="First name">
+      <input type="email" name="email_address" placeholder="your@email.com" required autocomplete="email" class="newsletter-input" aria-label="Email address">
+      <button type="submit" class="newsletter-btn">Subscribe</button>
+    </form>
+    <p class="newsletter-footer-success" id="newsletter-footer-success" hidden>You're in — I'll be in touch when I publish something new.</p>
+  </div>
+</div>
+<iframe name="kit-iframe-footer" style="display:none;" aria-hidden="true" title="Newsletter signup target"></iframe>
+<script>
+  (function() {
+    var footer   = document.getElementById('newsletter-footer');
+    var toggle   = document.getElementById('newsletter-footer-toggle');
+
+    toggle.addEventListener('click', function() {
+      var isOpen = footer.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.setAttribute('aria-label', isOpen ? 'Hide newsletter signup' : 'Show newsletter signup');
+    });
+
+    document.getElementById('newsletter-footer-form').addEventListener('submit', function() {
+      this.hidden = true;
+      document.getElementById('newsletter-footer-success').hidden = false;
+    });
+  })();
+</script>
+
 <!-- ===== COOKIE CONSENT BANNER ===== -->
 <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent">
   <p>This site uses cookies to understand how visitors use it.</p>

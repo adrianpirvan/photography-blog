@@ -354,6 +354,7 @@
 
 .inline-gallery--4-col {
   display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
   padding: 0 32px;
   margin-bottom: 64px;
