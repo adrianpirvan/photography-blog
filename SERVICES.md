@@ -93,6 +93,21 @@ Nothing to manage here. If fonts ever look wrong or fail to load, it's usually a
 
 ---
 
+## Email — Zoho Mail
+**What it does:** Hosts the `contact@adrianpirvan.com` email address, so you have a professional address on your own domain instead of a generic Gmail or similar.
+
+**Log in at:** mail.zoho.eu (or mail.zoho.com)
+
+**Email address:** contact@adrianpirvan.com
+
+**What you do here:**
+- Send and receive emails from your domain address
+- Manage any email forwarding or aliases
+
+**How it connects to the site:** The DNS settings in Wix include MX records that point incoming mail for `adrianpirvan.com` to Zoho's servers. Don't remove those records or email will stop working.
+
+---
+
 ## Social — Instagram
 **What it does:** Your Instagram profile is linked in the top navigation bar of the site.
 
@@ -120,4 +135,4 @@ The site doesn't depend on Instagram to function — it's just a link. If you ev
 
 ---
 
-*Last updated: December 2026*
+*Last updated: December 2026 — added Zoho Mail*
