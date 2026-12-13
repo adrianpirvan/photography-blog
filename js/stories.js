@@ -30,18 +30,27 @@
   // ─── Cover image extractor ───────────────────────────────────────────────────
 
   function extractCover(text, slug) {
-    const parts = text.split(/\r?\n---\r?\n/);
+    const parts  = text.split(/\r?\n---\r?\n/);
+    const header = parts[0] || '';
+
+    // Explicit **Cover:** field in article header takes priority
+    // Syntax: **Cover:** photos/foo.jpg [optional position e.g. "bottom", "top", "center 80%"]
+    const coverMatch = header.match(/\*\*Cover:\*\*\s*(photos\/[^\s\r\n]+)(.*)/i);
+    if (coverMatch) {
+      const position = coverMatch[2].trim() || null;
+      return { src: `content/${slug}/${coverMatch[1]}`, position };
+    }
 
     // Photo-list format (third section: "- photos/foo.jpg")
     if (parts[2]) {
       const m = parts[2].match(/- (photos\/[^\s\r\n]+\.(?:jpg|jpeg|png|webp))/i);
-      if (m) return `content/${slug}/${m[1]}`;
+      if (m) return { src: `content/${slug}/${m[1]}`, position: null };
     }
 
     // Inline gallery format (second section: [[gallery ...]] ... photos/foo.jpg)
     if (parts[1]) {
       const m = parts[1].match(/\[\[gallery[^\]]*\]\][\s\S]*?\n\*?(photos\/[^\s\r\n]+\.(?:jpg|jpeg|png|webp))/i);
-      if (m) return `content/${slug}/${m[1]}`;
+      if (m) return { src: `content/${slug}/${m[1]}`, position: null };
     }
 
     return null;
@@ -72,33 +81,39 @@
       : excerpt;
   }
 
-  // ─── Cover src (use 800w WebP) ───────────────────────────────────────────────
+  // ─── Cover src helpers ───────────────────────────────────────────────────────
 
   function coverSrc(rawSrc) {
     if (!rawSrc || rawSrc.startsWith('http')) return rawSrc;
     return rawSrc.replace(/\.[^.]+$/, '') + '-800.webp';
   }
 
+  function coverSrcset(rawSrc) {
+    if (!rawSrc || rawSrc.startsWith('http')) return '';
+    const base = rawSrc.replace(/\.[^.]+$/, '');
+    return `${base}-800.webp 800w, ${base}-1600.webp 1600w, ${base}-2400.webp 2400w`;
+  }
+
   // ─── Renderers ───────────────────────────────────────────────────────────────
 
   function renderHero(slug, meta, cover, excerpt) {
+    const posStyle = cover && cover.position ? ` style="object-position:${cover.position}"` : '';
     const imgEl = cover
-      ? `<img class="story-hero-img" src="${coverSrc(cover)}" alt="${meta.title}" loading="eager">`
+      ? `<img class="story-hero-img" src="${coverSrc(cover.src)}" srcset="${coverSrcset(cover.src)}" sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, 1100px" alt="${meta.title}" loading="eager"${posStyle}>`
       : `<div class="story-hero-img" style="background:var(--gray-light)"></div>`;
 
     return `
     <a href="article.html?slug=${slug}" class="story-hero">
       <div class="story-hero-img-wrap">${imgEl}</div>
-      <p class="story-hero-category">${meta.category}</p>
+      <p class="story-hero-meta">${meta.category} &bull; ${meta.date}</p>
       <h2 class="story-hero-title">${meta.title}</h2>
-      ${excerpt ? `<p class="story-hero-excerpt">${excerpt}</p>` : ''}
-      <p class="story-hero-date">${meta.date}</p>
     </a>`;
   }
 
   function renderCard(slug, meta, cover) {
+    const posStyle = cover && cover.position ? ` style="object-position:${cover.position}"` : '';
     const imgEl = cover
-      ? `<img class="story-card-img" src="${coverSrc(cover)}" alt="${meta.title}" loading="lazy">`
+      ? `<img class="story-card-img" src="${coverSrc(cover.src)}" alt="${meta.title}" loading="lazy"${posStyle}>`
       : '';
 
     return `

@@ -2,6 +2,7 @@
 
 **Category:** Life
 **Date:** 05/01/26
+**Cover:** photos/DSCF6222.jpg
 
 ---
 

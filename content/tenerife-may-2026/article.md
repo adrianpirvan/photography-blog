@@ -2,6 +2,7 @@
 
 **Category:** Travel
 **Date:** May '26
+**Cover:** photos/5/DSCF9866.jpg
 
 ---
 

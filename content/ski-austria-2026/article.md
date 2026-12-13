@@ -2,6 +2,7 @@
 
 **Category:** Travel
 **Date:** Jan '26
+**Cover:** photos/11.jpg
 
 ---
 

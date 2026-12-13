@@ -2,6 +2,7 @@
 
 **Category:** Life
 **Date:** Nov '26
+**Cover:** photos/photo-2.jpg bottom
 
 ---
 

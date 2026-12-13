@@ -38,10 +38,10 @@
   transform: scale(1.015);
 }
 
-.story-hero-category {
+.story-hero-meta {
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray-medium);
   margin-bottom: 10px;
@@ -62,21 +62,6 @@
   opacity: 0.65;
 }
 
-.story-hero-excerpt {
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: #555;
-  margin-bottom: 10px;
-  max-width: 600px;
-}
-
-.story-hero-date {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gray-medium);
-}
 
 /* ---- Divider ---- */
 
@@ -194,10 +179,6 @@
   .story-hero-img {
     height: 52vw;
     min-height: 180px;
-  }
-
-  .story-hero-excerpt {
-    display: none;
   }
 
   .stories-cards {
