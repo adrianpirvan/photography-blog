@@ -11,6 +11,7 @@ window.translations = {
 
     /* — Nav — */
     'nav.stories':  'Stories',
+    'nav.timeline': 'Timeline',
     'nav.prints':   'Prints',
     'nav.about':    'About',
 
@@ -67,6 +68,7 @@ window.translations = {
 
     /* — Nav — */
     'nav.stories':  'Pove\u0219ti',
+    'nav.timeline': 'Cronologie',
     'nav.prints':   'Printuri',
     'nav.about':    'Despre',
 

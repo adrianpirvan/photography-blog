@@ -1,0 +1,215 @@
+/* ============================================
+   STORIES.CSS — Magazine overview + article breadcrumb
+   ============================================ */
+
+/* ---- Overview page ---- */
+
+.stories-overview {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 60px 100px;
+}
+
+/* ---- Hero — first/most recent article ---- */
+
+.story-hero {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  margin-bottom: 64px;
+}
+
+.story-hero-img-wrap {
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.story-hero-img {
+  width: 100%;
+  height: 56vh;
+  min-height: 280px;
+  max-height: 540px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.story-hero:hover .story-hero-img {
+  transform: scale(1.015);
+}
+
+.story-hero-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-medium);
+  margin-bottom: 10px;
+}
+
+.story-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 14px;
+  transition: opacity 0.2s;
+}
+
+.story-hero:hover .story-hero-title {
+  opacity: 0.65;
+}
+
+.story-hero-excerpt {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #555;
+  margin-bottom: 10px;
+  max-width: 600px;
+}
+
+.story-hero-date {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-medium);
+}
+
+/* ---- Divider ---- */
+
+.stories-divider {
+  border: none;
+  border-top: 1px solid var(--gray-border);
+  margin-bottom: 48px;
+}
+
+/* ---- Card grid ---- */
+
+.stories-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+}
+
+.story-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-card-img-wrap {
+  overflow: hidden;
+  margin-bottom: 16px;
+  aspect-ratio: 3 / 2;
+  background: var(--gray-light);
+}
+
+.story-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.story-card:hover .story-card-img {
+  transform: scale(1.03);
+}
+
+.story-card-category {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-medium);
+  margin-bottom: 7px;
+}
+
+.story-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--black);
+  margin-bottom: 8px;
+  transition: opacity 0.2s;
+}
+
+.story-card:hover .story-card-title {
+  opacity: 0.65;
+}
+
+.story-card-date {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-medium);
+}
+
+/* ---- Article page breadcrumb ---- */
+
+.article-breadcrumb {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 36px 32px 0;
+}
+
+.article-back-link {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-medium);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.article-back-link:hover {
+  color: var(--black);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 900px) {
+  .stories-overview {
+    padding: 48px 32px 80px;
+  }
+
+  .stories-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stories-overview {
+    padding: 36px 20px 60px;
+  }
+
+  .story-hero-img {
+    height: 52vw;
+    min-height: 180px;
+  }
+
+  .story-hero-excerpt {
+    display: none;
+  }
+
+  .stories-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .story-card-img-wrap {
+    aspect-ratio: 16 / 9;
+  }
+
+  .article-breadcrumb {
+    padding: 24px 20px 0;
+  }
+}
